@@ -215,10 +215,10 @@ function Home() {
   return (
     <div className="space-y-16">
       {/* Hero Section */}
-      <section className="relative h-[600px] flex items-center justify-center">
+      <section className="relative h-[420px] sm:h-[520px] md:h-[600px] flex items-center justify-center">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80"
+            src="https://images.squarespace-cdn.com/content/v1/58487dc4b8a79b6d02499b60/31186316-57f7-4ae6-87f1-49253e82c262/Francis+York+Modern+Mansion+in+the+Hollywood+Hills%2C+California+40.jpg?format=2500w"
             alt="Hero background"
             className="w-full h-full object-cover"
           />
@@ -227,7 +227,7 @@ function Home() {
         
         <div className="relative container text-center text-white space-y-8">
           <motion.h1 
-            className="text-5xl font-bold"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -235,7 +235,7 @@ function Home() {
             Invest and Trade in Real Estate with Cryptocurrency
           </motion.h1>
           <motion.p 
-            className="text-xl max-w-2xl mx-auto"
+            className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -260,8 +260,15 @@ function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
+              whileHover={{
+                scale: 1.03,
+                y: -6,
+                rotate: 0.4,
+                boxShadow: '0 20px 40px rgba(2,6,23,0.12)',
+                transition: { type: 'spring', stiffness: 300, damping: 20 }
+              }}
             >
-              <div className="bg-white p-6 rounded-lg shadow-md text-center">
+              <div className="bg-white dark:bg-secondary-800 p-6 rounded-lg shadow-md text-center">
                 <div className="bg-primary-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                   <step.icon className="text-2xl text-primary-600" />
                 </div>
@@ -284,14 +291,21 @@ function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {howItWorks.map((item, index) => (
-              <motion.div
-                key={index}
-                className="bg-secondary-800 p-6 rounded-lg"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-              >
+                <motion.div
+                    key={index}
+                    className="bg-secondary-800 p-6 rounded-lg"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.2 }}
+                    whileHover={{
+                      scale: 1.03,
+                      y: -6,
+                      rotate: 0.4,
+                      boxShadow: '0 20px 40px rgba(2,6,23,0.12)',
+                      transition: { type: 'spring', stiffness: 300, damping: 20 }
+                    }}
+                  >
                 <div className="bg-primary-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                   <item.icon className="text-2xl text-white" />
                 </div>
@@ -319,6 +333,13 @@ function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
+              whileHover={{
+                scale: 1.03,
+                y: -6,
+                rotate: 0.4,
+                boxShadow: '0 20px 40px rgba(2,6,23,0.12)',
+                transition: { type: 'spring', stiffness: 300, damping: 20 }
+              }}
             >
               <div className="relative h-48">
                 <img
@@ -375,7 +396,7 @@ function Home() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="bg-secondary-50 pt-16">
+      <section className="pt-16" style={{ backgroundColor: 'var(--bg)' }}>
         <div className="container">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Why Choose GoldenCity</h2>
@@ -383,14 +404,21 @@ function Home() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {advantages.map((advantage, index) => (
+              {advantages.map((advantage, index) => (
               <motion.div
                 key={index}
-                className="bg-white p-6 rounded-lg shadow-md text-center"
+                className="bg-white dark:bg-secondary-800 p-6 rounded-lg shadow-md text-center"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.2 }}
+                whileHover={{
+                  scale: 1.03,
+                  y: -6,
+                  rotate: 0.4,
+                  boxShadow: '0 20px 40px rgba(2,6,23,0.12)',
+                  transition: { type: 'spring', stiffness: 300, damping: 20 }
+                }}
               >
                 <advantage.icon className="text-4xl text-primary-600 mx-auto mb-4" />
                 <h3 className="text-xl font-semibold mb-2">{advantage.title}</h3>
@@ -426,7 +454,7 @@ function Home() {
       </section>
       
       {/* Blog */}
-      <div className="container bg-white py-24">
+      <div className="container py-24" style={{ backgroundColor: 'var(--bg)' }}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -447,7 +475,14 @@ function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-white rounded-lg shadow-md overflow-hidden"
+              whileHover={{
+                scale: 1.03,
+                y: -6,
+                rotate: 0.4,
+                boxShadow: '0 20px 40px rgba(2,6,23,0.12)',
+                transition: { type: 'spring', stiffness: 300, damping: 20 }
+              }}
+              className="bg-white dark:bg-secondary-800 rounded-lg shadow-md overflow-hidden"
             >
               <Link to={`/blog/${post.slug}`}>
                 <div className="relative h-48">
@@ -493,8 +528,8 @@ function Home() {
           </div>
           <div className="space-y-8">
             {faqSections.map((section, sectionIndex) => (
-              <div key={sectionIndex} className="bg-white rounded-lg shadow-md overflow-hidden">
-                <div className="divide-y divide-secondary-100">
+              <div key={sectionIndex} className="bg-white dark:bg-secondary-800 rounded-lg shadow-md overflow-hidden">
+                <div className="divide-y divide-secondary-100 dark:divide-secondary-700">
                   {section.questions.map((item, questionIndex) => (
                     <div key={questionIndex} className="p-6">
                       <button

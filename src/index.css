@@ -4,13 +4,42 @@
 @tailwind components;
 @tailwind utilities;
 
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+
+img, video, iframe { max-width: 100%; height: auto; display: block; }
+
+:root {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --card: #ffffff;
+}
+
+html.dark {
+  --bg: #071427;
+  --text: #e6eef8;
+  --card: #071427;
+}
+
+html, body, nav, .card, .btn, .container, .input {
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body, nav, .card, .btn, .container, .input {
+    transition: none !important;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
   
   body {
-    @apply font-sans text-secondary-800 bg-secondary-50;
+    @apply font-sans;
+    background-color: var(--bg);
+    color: var(--text);
   }
 }
 
@@ -32,6 +61,7 @@
   }
   
   .card {
-    @apply bg-white rounded-lg shadow-md overflow-hidden;
+    background-color: var(--card);
+    @apply rounded-lg shadow-md overflow-hidden;
   }
 }
