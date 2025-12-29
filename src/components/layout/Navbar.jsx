@@ -1,9 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi';
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [theme, setTheme] = useState('light');
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initial = stored ? stored : (prefersDark ? 'dark' : 'light');
+      setTheme(initial);
+      document.documentElement.classList.toggle('dark', initial === 'dark');
+    } catch (e) {}
+  }, []);
 
   const navigation = [
     { name: 'Home', href: '/' },
@@ -14,7 +24,7 @@ function Navbar() {
   ];
 
   return (
-    <nav className="bg-white shadow-sm">
+    <nav className="fixed top-0 left-0 right-0 z-50 shadow-sm transition-colors duration-300" style={{ backgroundColor: 'var(--card)' }}>
       <div className="container">
         <div className="flex justify-between h-16">
           <div className="flex">
@@ -28,7 +38,7 @@ function Navbar() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:space-x-8">
+          <div className="hidden md:flex md:items-center md:space-x-6">
             {navigation.map((item) => (
               <Link
                 key={item.name}
@@ -42,6 +52,20 @@ function Navbar() {
               className="btn"
             >
               Connect
+            </button>
+            <button
+              onClick={() => {
+                const next = theme === 'dark' ? 'light' : 'dark';
+                setTheme(next);
+                try {
+                  document.documentElement.classList.toggle('dark', next === 'dark');
+                  localStorage.setItem('theme', next);
+                } catch (e) {}
+              }}
+              aria-label="Toggle color scheme"
+              className="ml-2 inline-flex items-center justify-center p-2 rounded-md text-secondary-600 hover:text-primary-600 bg-transparent"
+            >
+              {theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
             </button>
           </div>
 
@@ -71,12 +95,28 @@ function Navbar() {
                   {item.name}
                 </Link>
               ))}
-              <button
-                className="block px-3 py-2 text-base font-medium text-white bg-primary-600 hover:bg-primary-700"
-                onClick={() => setIsOpen(false)}
-              >
-                Connect
-              </button>
+              <div className="pt-2">
+                <button
+                  className="block w-full px-3 py-2 text-base font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-md"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Connect
+                </button>
+                <button
+                  onClick={() => {
+                    const next = theme === 'dark' ? 'light' : 'dark';
+                    setTheme(next);
+                    try {
+                      document.documentElement.classList.toggle('dark', next === 'dark');
+                      localStorage.setItem('theme', next);
+                    } catch (e) {}
+                  }}
+                  aria-label="Toggle color scheme"
+                  className="mt-3 w-full inline-flex items-center justify-center p-2 rounded-md text-secondary-600 hover:text-primary-600 bg-transparent"
+                >
+                  {theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
+                </button>
+              </div>
             </div>
           </div>
         )}
